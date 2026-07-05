@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>School Event Data Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: aliceblue;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 { color: #ff5a43; }
+    button {
+      background: #ff5a43;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    div {
+      border: 1px solid #ff5a43;
+      width: 280px;
+      margin: 6px auto;
+      padding: 8px 12px;
+      text-align: left;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>School Event Data Viewer</h1>
+  <button onclick="saveEvent()">Save Event</button>
+  <button onclick="startEvent()">Start Event</button>
+
+  <div>JSON Text: <span id="json-text"></span></div>
+  <div>Event Date: <span id="event-date"></span></div>
+  <div>Event Time: <span id="event-time"></span></div>
+  <div>Status: <span id="status"></span></div>
+  <div>Result: <span id="result"></span></div>
+
+  <script>
+    let event = {
+        date: "2026-05-11",
+        time: "11:00",
+        status: "Pending"
+
+    }
+    function saveEvent() {
+        let jsonText = JSON.stringify(event);
+        let loadedEvent = JSON.parse(jsonText);
+        document.getElementById("event-date").innerText = loadedEvent.date;
+        document.getElementById("event-time").innerText = loadedEvent.time;
+        document.getElementById("status").innerText = loadedEvent.status;
+        document.getElementById("json-text").innerText = jsonText;
+    }
+    function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+    async function startEvent(){
+      document.getElementById("result").innerText = ""; 
+        document.getElementById("status").innerText = "Children Entered the Event";
+        setTimeout(function(){
+            document.getElementById("status").innerText = "Event is starting";
+        }, 1000);
+        await delay(3000);
+        document.getElementById("status").innerText = "Guest is coming";
+        await delay(4000);
+        document.getElementById("result").innerText = "Event Started!";
+    }
+  </script>
+</body>
+</html>
